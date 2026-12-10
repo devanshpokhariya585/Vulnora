@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0c0b1a;
+  color: #f1f5f9;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.text-gradient-brand {
+  color: #e9d5ff;
+  background-image: linear-gradient(120deg, #e9d5ff 0%, #a78bfa 50%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Enforce lavender-to-sky button theme across every page (overrides stale dev-server config cache) */
+@layer utilities {
+  .bg-brand-500 {
+    background-image: linear-gradient(120deg, #8b5cf6 0%, #6366f1 55%, #38bdf8 100%) !important;
+    background-color: #7c3aed !important;
+  }
+  .hover\:bg-brand-600:hover,
+  .bg-brand-500:hover {
+    background-image: linear-gradient(120deg, #7c3aed 0%, #4f46e5 55%, #0ea5e9 100%) !important;
+    background-color: #6d28d9 !important;
+  }
+  .text-brand-500 {
+    color: #a78bfa !important;
+  }
+  .text-brand-400 {
+    color: #c4b5fd !important;
+  }
+  .text-brand-300 {
+    color: #e9d5ff !important;
+  }
+  .border-brand-500 {
+    border-color: #8b5cf6 !important;
+  }
+}
+
+.vuln-line-critical {
+  background: rgba(239, 68, 68, 0.25) !important;
+  border-left: 3px solid #ef4444;
+}
+.vuln-line-high {
+  background: rgba(249, 115, 22, 0.22) !important;
+  border-left: 3px solid #f97316;
+}
+.vuln-line-medium {
+  background: rgba(234, 179, 8, 0.18) !important;
+  border-left: 3px solid #eab308;
+}
+.vuln-line-low {
+  background: rgba(59, 130, 246, 0.18) !important;
+  border-left: 3px solid #3b82f6;
+}
