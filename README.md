@@ -126,40 +126,6 @@ npm run dev
 - Frontend URL: `http://localhost:5173`
 
 ---
-
-## Environment Variables
-
-### Backend (`backend/.env`)
-| Variable | Default | Description |
-| --- | --- | --- |
-| `MONGODB_URI` | `mongodb://localhost:27017` | MongoDB connection URI (local `mongod` or MongoDB Atlas) |
-| `DATABASE_NAME` | `vulnora_ai_db` | MongoDB database name |
-| `JWT_SECRET` | `change_this_...` | Secret key for signing HS256 JWT tokens |
-| `JWT_ALGORITHM` | `HS256` | JWT signing algorithm |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | `1440` | Token expiration window in minutes |
-| `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Allowed frontend origins |
-| `AI_INFERENCE_URL` | `""` (empty) | Optional OpenAI-compatible Qwen2.5-Coder LoRA inference endpoint; leave empty to use local deterministic fallback |
-| `AI_INFERENCE_API_KEY` | `""` (empty) | Optional bearer key for external inference server |
-| `AI_MODEL_NAME` | `vulnora-qwen2.5-coder-3b-lora` | Model identifier displayed in scan/patch metadata |
-
-### Frontend (`frontend/.env`)
-| Variable | Default | Description |
-| --- | --- | --- |
-| `VITE_API_URL` | `http://localhost:8000` | Base URL for the FastAPI backend |
-
----
-
-## Database Schema (MongoDB)
-
-- **`users`**: `{ _id, name, email (unique index), password_hash, created_at }`
-- **`scans`**: `{ _id, user_id, filename, contract_family, version_number, parent_scan_id, source_code, engine, ai_model, ai_executive_summary, risk_score, risk_grade, total_findings, severity_counts, findings[], created_at }`
-- **`contract_versions`**: `{ _id, user_id, contract_family, version_number, filename, source_code, scan_id, patch_id, parent_version_id, risk_score, risk_grade, total_findings, created_at }`
-- **`remediation_patches`**: `{ _id, user_id, scan_id, filename, finding_id, finding_detector, finding_title, finding_severity, finding_source, finding_line_start, finding_line_end, original_code, patched_code, changed_lines[], diff_lines[], root_cause_explanation, fix_explanation, confidence, ai_model, is_ai_fallback, compiler_validation{}, post_patch_analysis{}, decision_status, new_version_id, new_scan_id, created_at, decided_at }`
-- **`threat_models`**: `{ _id, user_id, scan_id, filename, summary, entry_points[], privileged_functions[], sensitive_state_variables[], external_calls[], dangerous_operations[], nodes[], edges[], ai_model, is_ai_fallback, created_at }`
-- **`attack_paths`**: `{ _id, user_id, threat_model_id, scan_id, title, risk_level, classification, confidence, node_sequence[], code_lines[], preconditions, impact, supporting_evidence, mitigation, linked_finding_ids[], created_at }`
-
----
-
 ## API Reference Summary
 
 | Group | Method & Path | Purpose |
