@@ -42,7 +42,7 @@ const CAPABILITIES = [
     tag: 'Threat Model',
     title: 'Interactive attack path graph',
     description:
-      'See how public functions, access checks, external calls, and state variables connect—and click any node to jump straight to that line in the code.',
+      'See how public functions, access checks, external calls, and state variables connect, and click any node to jump straight to that line in the code.',
     highlights: ['Confirmed vs theoretical paths', 'Preconditions & impact', 'Line-linked graph nodes'],
   },
   {
@@ -225,7 +225,7 @@ export default function Landing() {
         {/* Hero */}
         <section className="max-w-4xl mx-auto px-5 sm:px-6 pt-16 pb-14 sm:pt-24 sm:pb-16 text-center">
           <p className="text-xs sm:text-sm italic text-brand-300/90 tracking-wide mb-5">
-            &ldquo;Trust in Web3 is earned in code&mdash;verify every line before mainnet.&rdquo;
+            &ldquo;Trust in Web3 is earned in code. Verify every line before mainnet.&rdquo;
           </p>
 
           <h1 className="font-display text-4xl sm:text-[3.5rem] font-semibold tracking-tight text-white leading-[1.12]">

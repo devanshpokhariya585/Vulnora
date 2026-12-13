@@ -147,7 +147,7 @@ class VulnoraEndToEndTests(unittest.TestCase):
                 404,
             )
 
-            # 3. Feature 1: AI AutoFix — Generate, Inspect, Reject, Accept & New Version
+            # 3. Feature 1: AI AutoFix - Generate, Inspect, Reject, Accept & New Version
             reent_finding = detectors["reentrancy-eth"]
             patch_res = client.post(
                 "/api/autofix/generate",

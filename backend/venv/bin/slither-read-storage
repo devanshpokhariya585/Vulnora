@@ -1,4 +1,4 @@
-#!/home/devansh/CAPSTONE/Vulnora_AI_Platform/Vulnora/backend/venv/bin/python3
+#!/home/devansh/CAPSTONE/Vulnora/backend/venv/bin/python3
 # -*- coding: utf-8 -*-
 import re
 import sys

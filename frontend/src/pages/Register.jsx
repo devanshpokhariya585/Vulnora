@@ -1,15 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import {
-  User,
-  Mail,
-  Lock,
-  Eye,
-  EyeOff,
-  ArrowRight,
-  AlertCircle,
-  CheckCircle2,
-} from 'lucide-react';
+import { Eye, EyeOff, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import AuthLayout, { formatApiError } from '../components/AuthLayout';
 
@@ -81,16 +72,16 @@ export default function Register() {
   return (
     <AuthLayout mode="register">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-white">Create Vulnora Account</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-white">Create account</h1>
         <p className="text-sm text-slate-400 mt-1">
-          Get instant access to Solidity static + AI security audits and version diffs.
+          Create your Vulnora AI account.
         </p>
       </div>
 
       {error && (
         <div
           role="alert"
-          className="mb-5 p-3.5 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-sm flex items-start gap-2.5"
+          className="mb-5 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-sm flex items-start gap-2.5"
         >
           <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
           <span>{error}</span>
@@ -99,51 +90,44 @@ export default function Register() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="register-name" className="block text-sm font-medium text-slate-300 mb-1.5">
-            Full Name
+          <label htmlFor="register-name" className="block text-xs font-medium text-slate-300 mb-1.5">
+            Full name
           </label>
-          <div className="relative">
-            <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              id="register-name"
-              type="text"
-              autoComplete="name"
-              required
-              minLength={2}
-              maxLength={80}
-              placeholder="Devansh Sharma"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none text-sm text-slate-100 placeholder:text-slate-600 transition"
-            />
-          </div>
+          <input
+            id="register-name"
+            type="text"
+            autoComplete="name"
+            required
+            minLength={2}
+            maxLength={80}
+            placeholder="Your name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-white/10 focus:border-brand-500 focus:outline-none text-sm text-slate-100 placeholder:text-slate-600 transition"
+          />
         </div>
 
         <div>
-          <label htmlFor="register-email" className="block text-sm font-medium text-slate-300 mb-1.5">
-            Email Address
+          <label htmlFor="register-email" className="block text-xs font-medium text-slate-300 mb-1.5">
+            Email
           </label>
-          <div className="relative">
-            <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              id="register-email"
-              type="email"
-              autoComplete="email"
-              required
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none text-sm text-slate-100 placeholder:text-slate-600 transition"
-            />
-          </div>
+          <input
+            id="register-email"
+            type="email"
+            autoComplete="email"
+            required
+            placeholder="you@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-white/10 focus:border-brand-500 focus:outline-none text-sm text-slate-100 placeholder:text-slate-600 transition"
+          />
         </div>
 
         <div>
-          <label htmlFor="register-password" className="block text-sm font-medium text-slate-300 mb-1.5">
-            Password <span className="text-slate-500 font-normal">(min 6 chars)</span>
+          <label htmlFor="register-password" className="block text-xs font-medium text-slate-300 mb-1.5">
+            Password <span className="text-slate-500 font-normal">(min 6 characters)</span>
           </label>
           <div className="relative">
-            <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="register-password"
               type={showPassword ? 'text' : 'password'}
@@ -151,16 +135,16 @@ export default function Register() {
               required
               minLength={6}
               maxLength={72}
-              placeholder="Create a secure password"
+              placeholder="Create a password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none text-sm text-slate-100 placeholder:text-slate-600 transition"
+              className="w-full pl-3.5 pr-10 py-2.5 rounded-lg bg-slate-950 border border-white/10 focus:border-brand-500 focus:outline-none text-sm text-slate-100 placeholder:text-slate-600 transition"
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200 transition"
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -172,26 +156,25 @@ export default function Register() {
                 {[1, 2, 3, 4].map((step) => (
                   <div
                     key={step}
-                    className={`h-1.5 rounded-full transition ${
+                    className={`h-1 rounded-full transition ${
                       strength.score >= step ? strength.barClass : 'bg-slate-800'
                     }`}
                   />
                 ))}
               </div>
               <div className="flex items-center justify-between text-[11px] text-slate-400">
-                <span>Strength: {strength.label}</span>
-                <span>{password.length >= 6 ? '6+ chars met' : `${6 - password.length} more chars needed`}</span>
+                <span>{strength.label}</span>
+                <span>{password.length >= 6 ? '6+ chars' : `${6 - password.length} more needed`}</span>
               </div>
             </div>
           )}
         </div>
 
         <div>
-          <label htmlFor="register-confirm-password" className="block text-sm font-medium text-slate-300 mb-1.5">
-            Confirm Password
+          <label htmlFor="register-confirm-password" className="block text-xs font-medium text-slate-300 mb-1.5">
+            Confirm password
           </label>
           <div className="relative">
-            <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="register-confirm-password"
               type={showConfirmPassword ? 'text' : 'password'}
@@ -202,19 +185,19 @@ export default function Register() {
               placeholder="Re-enter your password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className={`w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-950 border focus:outline-none text-sm text-slate-100 placeholder:text-slate-600 transition ${
+              className={`w-full pl-3.5 pr-10 py-2.5 rounded-lg bg-slate-950 border focus:outline-none text-sm text-slate-100 placeholder:text-slate-600 transition ${
                 passwordsMismatch
                   ? 'border-red-500/70 focus:border-red-500'
                   : passwordsMatch
                     ? 'border-emerald-500/60 focus:border-emerald-500'
-                    : 'border-slate-700 focus:border-brand-500 focus:ring-1 focus:ring-brand-500'
+                    : 'border-white/10 focus:border-brand-500'
               }`}
             />
             <button
               type="button"
               onClick={() => setShowConfirmPassword((prev) => !prev)}
               aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200 transition"
             >
               {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -226,23 +209,22 @@ export default function Register() {
             </p>
           )}
           {passwordsMismatch && (
-            <p className="mt-1.5 text-xs text-red-400">Passwords do not match yet</p>
+            <p className="mt-1.5 text-xs text-red-400">Passwords do not match</p>
           )}
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 font-semibold text-sm text-white shadow-lg shadow-brand-500/20 transition disabled:opacity-50"
+          className="w-full py-2.5 rounded-lg bg-brand-500 hover:bg-brand-600 font-medium text-sm text-white transition disabled:opacity-50"
         >
-          {loading ? 'Creating account...' : 'Create Account'}
-          {!loading && <ArrowRight className="w-4 h-4" />}
+          {loading ? 'Creating account...' : 'Create account'}
         </button>
       </form>
 
-      <p className="mt-6 text-sm text-slate-400 text-center">
+      <p className="mt-6 text-xs text-slate-400 text-center">
         Already have an account?{' '}
-        <Link to="/login" className="text-brand-500 font-medium hover:underline">
+        <Link to="/login" className="text-brand-400 hover:text-brand-300 font-medium transition">
           Sign in
         </Link>
       </p>

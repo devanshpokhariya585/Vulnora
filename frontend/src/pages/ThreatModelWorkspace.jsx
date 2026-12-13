@@ -173,7 +173,7 @@ export default function ThreatModelWorkspace() {
               >
                 {scans.map((s) => (
                   <option key={s.id} value={s.id}>
-                    {s.filename} — Risk {s.risk_score}/100 ({s.total_findings} findings)
+                    {s.filename} - Risk {s.risk_score}/100 ({s.total_findings} findings)
                   </option>
                 ))}
               </select>
@@ -393,7 +393,7 @@ export default function ThreatModelWorkspace() {
                               <div className="p-2 rounded bg-slate-950 border border-slate-800 text-[11px] text-slate-400 flex items-start gap-1.5">
                                 <Info className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
                                 <span>
-                                  Theoretical path only — not a confirmed exploitable vulnerability.
+                                  Theoretical path only; not a confirmed exploitable vulnerability.
                                 </span>
                               </div>
                             )}

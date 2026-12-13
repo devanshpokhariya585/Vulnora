@@ -17,7 +17,7 @@ Vulnora AI is a full-stack hybrid **Static Analysis + Fine-Tuned AI** smart cont
 ### Feature 1: AI AutoFix & Secure Code Remediation
 - **Targeted Patch Generation (`POST /api/autofix/generate`):** Analyzes a selected vulnerability and its enclosing Solidity function/contract context to generate a secure code patch, root-cause explanation, and fix explanation.
 - **Side-by-Side & Unified Diff Viewer:** Highlights added, modified, and removed Solidity lines.
-- **Honest Compiler Validation:** Validates patched Solidity via `solc` when compiler artifacts are installed, and explicitly reports `compiled`, `compile_failed`, or `compiler_unavailable`—never fabricating compiler verification.
+- **Honest Compiler Validation:** Validates patched Solidity via `solc` when compiler artifacts are installed, and explicitly reports `compiled`, `compile_failed`, or `compiler_unavailable`, never fabricating compiler verification.
 - **Post-Patch Security Re-Scan:** Re-runs static analysis on the patched source and reports `resolved`, `partially_resolved`, `unresolved`, or `validation_failed` along with post-patch risk score delta.
 - **Non-Destructive Versioning (`POST /api/autofix/{patch_id}/decision`):** Rejecting a patch records the decision without modifying any contract; accepting a patch preserves the original scan untouched and creates a new version (`v2`, `v3`, ...) in `contract_versions` and `scans`.
 - **Remediation History:** Filterable audit trail of pending, accepted, and rejected patches plus contract version lineage.
@@ -25,7 +25,7 @@ Vulnora AI is a full-stack hybrid **Static Analysis + Fine-Tuned AI** smart cont
 ### Feature 2: Threat Modeling & Attack Path Visualization
 - **Structural Attack Surface Analysis (`POST /api/threat-model/generate/{scan_id}`):** Extracts external/public entry points, privileged functions, access-control guards (`onlyOwner`, `msg.sender`, `tx.origin`), sensitive state variables, external calls, and dangerous operations.
 - **Interactive Attack Path Graph:** Directed multi-column SVG graph (`Actors → Access Controls → Entry Points → External/Ops → State Vars → Findings`) with node inspection and click-to-jump Solidity line highlighting in Monaco.
-- **Evidence-Separated Attack Paths:** Distinguishes `confirmed_finding_backed` paths, `ai_observation` paths, and `theoretical_attack_path` scenarios—with preconditions, potential impact, supporting evidence, and mitigations.
+- **Evidence-Separated Attack Paths:** Distinguishes `confirmed_finding_backed` paths, `ai_observation` paths, and `theoretical_attack_path` scenarios, with preconditions, potential impact, supporting evidence, and mitigations.
 
 ### Feature 3: Advanced Security Analytics Dashboard
 - **MongoDB Aggregation Analytics (`GET /api/dashboard/analytics`):** Computes real-time statistics from `scans` and `remediation_patches` scoped strictly to the authenticated user:

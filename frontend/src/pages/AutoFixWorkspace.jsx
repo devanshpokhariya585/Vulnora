@@ -197,7 +197,7 @@ export default function AutoFixWorkspace() {
                 >
                   {scans.map((s) => (
                     <option key={s.id} value={s.id}>
-                      {s.filename} — Risk {s.risk_score}/100 ({s.total_findings} findings)
+                      {s.filename} - Risk {s.risk_score}/100 ({s.total_findings} findings)
                     </option>
                   ))}
                 </select>

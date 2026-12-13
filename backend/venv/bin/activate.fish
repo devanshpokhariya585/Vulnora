@@ -33,7 +33,7 @@ end
 # Unset irrelevant variables.
 deactivate nondestructive
 
-set -gx VIRTUAL_ENV /home/devansh/CAPSTONE/Vulnora_AI_Platform/Vulnora/backend/venv
+set -gx VIRTUAL_ENV /home/devansh/CAPSTONE/Vulnora/backend/venv
 
 set -gx _OLD_VIRTUAL_PATH $PATH
 set -gx PATH "$VIRTUAL_ENV/"bin $PATH

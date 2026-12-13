@@ -501,7 +501,7 @@ async def generate_threat_model(scan: dict) -> dict:
                 "impact": "Exposed public attack surface for value deposit or state interaction.",
                 "supporting_evidence": (
                     f"Structural mapping of `{fn['name']}()` (lines {fn['line_start']}-{fn['line_end']}). "
-                    "Theoretical surface only — no exploit evidence found."
+                    "Theoretical surface only; no exploit evidence found."
                 ),
                 "mitigation": "Maintain invariant and fuzz tests (Foundry) covering edge inputs.",
                 "linked_finding_ids": [],
