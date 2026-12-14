@@ -1,6 +1,6 @@
 # Vulnora AI: Smart Contract Security and Risk Analysis Platform
 
-Vulnora AI is a full-stack hybrid **Static Analysis + Fine-Tuned AI** smart contract security platform built for final-year BCA capstone demonstration and portfolio deployment.
+Vulnora AI is a full-stack **MERN (MongoDB, Express.js, React, Node.js)** hybrid **Static Analysis + Fine-Tuned AI** smart contract security platform built for final-year BCA capstone demonstration and portfolio deployment.
 
 ---
 
@@ -43,31 +43,35 @@ Vulnora AI is a full-stack hybrid **Static Analysis + Fine-Tuned AI** smart cont
 ```text
 Vulnora/
 ├── ai_training/                    # Dataset prep & QLoRA fine-tuning scripts
-├── backend/
-│   ├── app/
-│   │   ├── ai_client/              # External QLoRA client + deterministic AI fallback
+├── backend/                        # Node.js + Express + MongoDB API
+│   ├── src/
+│   │   ├── aiClient/               # External QLoRA client + deterministic AI fallback
 │   │   ├── analyzers/
-│   │   │   ├── compiler.py         # Honest solc compilation validator
-│   │   │   └── slither_runner.py   # Slither CLI runner + static fallback
-│   │   ├── api/
-│   │   │   ├── auth.py             # /api/auth/*
-│   │   │   ├── autofix.py          # /api/autofix/*
-│   │   │   ├── dashboard.py        # /api/dashboard/stats & /analytics
-│   │   │   ├── scans.py            # /api/scans/*
-│   │   │   └── threat_model.py     # /api/threat-model/*
-│   │   ├── core/                   # config.py, database.py, security.py, rate_limit.py
+│   │   │   ├── compiler.js         # Honest solc compilation validator
+│   │   │   └── slitherRunner.js    # Slither CLI runner + static fallback
+│   │   ├── config/                 # env.js configuration loader
+│   │   ├── db/                     # mongo.js MongoDB client & indexes
+│   │   ├── middleware/             # auth.js (JWT/bcrypt), rateLimit.js, securityHeaders.js
 │   │   ├── reports/                # Markdown & HTML/PDF report generators
-│   │   ├── schemas/                # Pydantic v2 request/response models
-│   │   ├── scoring/                # risk_engine.py & knowledge_base.py
+│   │   ├── routes/
+│   │   │   ├── auth.js             # /api/auth/*
+│   │   │   ├── autofix.js          # /api/autofix/*
+│   │   │   ├── dashboard.js        # /api/dashboard/stats & /analytics
+│   │   │   ├── scans.js            # /api/scans/*
+│   │   │   └── threatModel.js      # /api/threat-model/*
+│   │   ├── scoring/                # riskEngine.js & knowledgeBase.js
 │   │   ├── services/
-│   │   │   ├── autofix_service.py  # Patch generation, diffing, validation & re-scan
-│   │   │   ├── threat_model_service.py # AST/structural parser & attack path synthesis
-│   │   │   └── version_service.py  # Contract family normalization & version lineage
-│   │   └── main.py                 # FastAPI entrypoint
+│   │   │   ├── autofixService.js   # Patch generation, diffing, validation & re-scan
+│   │   │   ├── scanPipeline.js     # Hybrid scan execution & persistence
+│   │   │   ├── threatModelService.js # AST/structural parser & attack path synthesis
+│   │   │   └── versionService.js   # Contract family normalization & version lineage
+│   │   ├── utils/                  # errors.js (Zod validation & HttpError)
+│   │   ├── app.js                  # Express app configuration
+│   │   └── server.js               # Node.js HTTP server entrypoint
 │   └── tests/
-│       └── test_end_to_end.py      # End-to-end MongoDB + FastAPI test suite
+│       └── endToEnd.test.js        # End-to-end MongoDB + Express test suite
 ├── contracts/                      # Vulnerable, secure, and Foundry PoC contracts
-├── evaluation/                     # Precision, Recall, F1 academic benchmark runner
+├── evaluation/                     # Precision, Recall, F1 academic benchmark runner (Node.js)
 └── frontend/
     └── src/
         ├── components/             # AttackGraph, AuthLayout, CodeViewer, DiffViewer, RiskBadge
@@ -78,6 +82,3 @@ Vulnora/
         │                           # VersionCompare, History
         └── services/               # Axios API client with JWT interceptor
 ```
-
----
-
